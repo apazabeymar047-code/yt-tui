@@ -40,16 +40,13 @@ def ensure_data_dir() -> None:
 
 def load_json(path: Path) -> list | dict:
     try:
-        raw = path.read_text(encoding="utf-8")
-    except (FileNotFoundError, UnicodeDecodeError):
         try:
+            raw = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
             # Compatibilidad con archivos antiguos (codificación del sistema).
             raw = path.read_text()
-        except FileNotFoundError:
-            return []
-    try:
         return json.loads(raw)
-    except json.JSONDecodeError:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return []
 
 
