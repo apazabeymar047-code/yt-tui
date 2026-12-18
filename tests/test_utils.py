@@ -40,6 +40,16 @@ def test_load_json_invalid(tmp_path):
     assert load_json(p) == []
 
 
+def test_load_json_invalid_bytes(tmp_path):
+    path = tmp_path / "data.json"
+    path.write_bytes(b"\x81{[]")
+    assert load_json(path) == []
+
+
+def test_load_json_unreadable(tmp_path):
+    assert load_json(tmp_path) == []
+
+
 def test_save_and_load_json(tmp_path, monkeypatch):
     from yt_tui.utils import DATA_DIR
     monkeypatch.setattr("yt_tui.utils.DATA_DIR", tmp_path)
